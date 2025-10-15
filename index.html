@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>客服機器人手機號碼變更流程模擬圖</title>
+    <style>
+        /* 整體風格與配色 */
+        :root {
+            --color-bg: #F3F3E9; /* 淺灰橘色背景 */
+            --color-orange-theme: #FF8C00; /* 主橘色 (可調整) */
+            --color-user-bubble: #FFDAB9; /* 淺橘色用戶氣泡 */
+            --color-bot-bubble: #FFFFFF; /* 白色機器人氣泡 */
+            --color-text: #333333;
+            --color-border: #EEEEEE;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        /* 手機模擬器框架 */
+        .mockup-frame {
+            background-color: var(--color-border);
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 600px; /* 固定手機高度 */
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .mockup-header {
+            padding: 15px 0;
+            background-color: var(--color-orange-theme);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* 聊天畫面 */
+        .chat-area {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: scroll;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #FAFAFA; /* 內層聊天背景 */
+        }
+
+        /* 聊天泡泡與頭像 */
+        .message {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 0 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .avatar.bot {
+            background-color: #B0C4DE; /* 機器人顏色 */
+        }
+
+        .avatar.user {
+            background-color: #FFA07A; /* 用戶顏色 */
+            color: white;
+        }
+
+        .bubble {
+            max-width: 75%;
+            padding: 10px 15px;
+            border-radius: 20px;
+            line-height: 1.4;
+            text-align: left;
+            word-wrap: break-word;
+        }
+
+        .message.bot .bubble {
+            background-color: var(--color-bot-bubble);
+            border-bottom-left-radius: 5px;
+            border: 1px solid var(--color-border);
+        }
+
+        .message.user .bubble {
+            background-color: var(--color-user-bubble);
+            border-bottom-right-radius: 5px;
+        }
+
+        /* 互動元件樣式 (ButtonGroup, DatePicker) */
+        .component-display {
+            padding: 10px;
+            background-color: #F8F8F8;
+            border-radius: 10px;
+            margin: 5px 0;
+            border: 1px solid var(--color-border);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            padding: 5px 0;
+        }
+
+        .button-group button {
+            padding: 8px 12px;
+            border: 1px solid var(--color-orange-theme);
+            background-color: white;
+            color: var(--color-orange-theme);
+            border-radius: 20px;
+            cursor: default;
+            font-size: 0.9em;
+        }
+
+        .button-group button.selected {
+            background-color: var(--color-orange-theme);
+            color: white;
+            font-weight: bold;
+        }
+
+        .date-picker {
+            padding: 10px;
+            border: 1px solid #CCC;
+            border-radius: 5px;
+            background-color: #FFF;
+            text-align: center;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        /* 輸入框 (Bottom Bar) */
+        .input-bar {
+            padding: 10px;
+            background-color: white;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-bar input {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #DDD;
+            border-radius: 20px;
+            margin-right: 10px;
+        }
+
+        .input-bar button {
+            background: none;
+            border: none;
+            color: var(--color-orange-theme);
+            font-weight: bold;
+            cursor: default;
+        }
+
+        /* 標題 */
+        h1 {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            color: #444;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .scroll-to-end {
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>蝦皮購物客服聊天機器人 - 手機號碼變更流程模擬圖</h1>
+
+    <div class="container">
+
+        <div class="mockup-wrapper">
+            <h2>Mockup 1: 流程啟動與選擇</h2>
+            <p class="text-sm text-gray-600 mb-2">(對話 1-5)</p>
+            <div class="mockup-frame">
+                <div class="mockup-header">客服聊天</div>
+                <div class="chat-area scroll-to-end">
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">你好，有什麼可以為您服務</div></div>
+                    <div class="message user"><div class="bubble">我要改手機號碼</div><span class="avatar user">U</span></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">建議您可以直接至APP右下角我的>設定>手機號碼，點選修改，或是我直接與您核對身分後修改呢？</div></div>
+                    <div class="message user"><div class="bubble">直接改</div><span class="avatar user">U</span></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">機器人可以幫您更改手機號碼，先為您核對幾項身分資訊</div></div>
+                </div>
+                <div class="input-bar"><input type="text" placeholder="輸入訊息..."><button>傳送</button></div>
+            </div>
+        </div>
+
+        <div class="mockup-wrapper">
+            <h2>Mockup 2: 基本帳戶驗證與錯誤</h2>
+            <p class="text-sm text-gray-600 mb-2">(對話 6-19)</p>
+            <div class="mockup-frame">
+                <div class="mockup-header">客服聊天</div>
+                <div class="chat-area scroll-to-end">
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">請問您要更改的新手機號碼是?請輸入新手機號碼</div></div>
+                    <div class="message user"><div class="bubble">0911222333</div><span class="avatar user">U</span></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">請問的舊手機號碼是?請輸入舊手機號碼</div></div>
+                    <div class="message user"><div class="bubble">0900888999</div><span class="avatar user">U</span></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">舊手機為什麼無法使用了?請輸入原因</div></div>
+                    <div class="message user"><div class="bubble">換手機</div><span class="avatar user">U</span></div>
+                    
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">新的門號是您本人使用嗎?請選擇</div></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble component-display"><div class="button-group"><button class="selected">是</button><button>否</button></div></div></div>
+                    <div class="message user"><div class="bubble">是</div><span class="avatar user">U</span></div>
+                    
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">請問您的身分證後四碼?請直接輸入數字</div></div>
+                    <div class="message user"><div class="bubble">1234</div><span class="avatar user">U</span></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">請問您於蝦皮購物綁定的電子信箱?</div></div>
+                    <div class="message user"><div class="bubble">1234@shh.com</div><span class="avatar user">U</span></div>
+                    
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">抱歉，資料不符，請重新確認</div></div>
+                </div>
+                <div class="input-bar"><input type="text" placeholder="輸入訊息..."><button>傳送</button></div>
+            </div>
+        </div>
+
+        <div class="mockup-wrapper">
+            <h2>Mockup 3: 進階會員驗證</h2>
+            <p class="text-sm text-gray-600 mb-2">(對話 20-25)</p>
+            <div class="mockup-frame">
+                <div class="mockup-header">客服聊天</div>
+                <div class="chat-area scroll-to-end">
+                    <div class="message user"><div class="bubble">1234@shopee.com</div><span class="avatar user">U</span></div>
+                    
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">您的蝦皮會員等級是?請選擇</div></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble component-display"><div class="button-group"><button>銀蝦</button><button class="selected">金蝦</button><button>白金蝦</button></div></div></div>
+                    <div class="message user"><div class="bubble">金蝦</div><span class="avatar user">U</span></div>
+                    
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">請問您的蝦幣剩餘數量？請輸入數字</div></div>
+                    <div class="message user"><div class="bubble">0</div><span class="avatar user">U</span></div>
+                </div>
+                <div class="input-bar"><input type="text" placeholder="輸入訊息..."><button>傳送</button></div>
+            </div>
+        </div>
+
+        <div class="mockup-wrapper">
+            <h2>Mockup 4: 最終驗證與結論</h2>
+            <p class="text-sm text-gray-600 mb-2">(對話 26-29)</p>
+            <div class="mockup-frame">
+                <div class="mockup-header">客服聊天</div>
+                <div class="chat-area scroll-to-end">
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">請問您於蝦皮購物註冊的生日</div></div>
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble component-display"><div class="date-picker">1990/05/05 (已選擇)</div></div></div>
+                    <div class="message user"><div class="bubble">1990/05/05</div><span class="avatar user">U</span></div>
+                    
+                    <div class="message bot"><span class="avatar bot">R</span><div class="bubble">恭喜您通過驗證，我將為您修改手機號碼，未來請使用新手機號碼登入蝦皮購物。提醒您：這個更改不會改變您的取件手機號碼，若需要修改取件手機號碼，請點此查看說明</div></div>
+                </div>
+                <div class="input-bar"><input type="text" placeholder="輸入訊息..."><button>傳送</button></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
